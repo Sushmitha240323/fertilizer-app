@@ -1,0 +1,30 @@
+pbody {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f9ee;
+    text-align: center;
+    padding: 30px;
+}
+
+.container {
+    background: white;
+    width: 400px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+input, button {
+    width: 90%;
+    padding: 10px;
+    margin: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    font-size: 16px;
+}

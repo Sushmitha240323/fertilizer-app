@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri Dashboard</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            background: #f4f9f4;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* -------- Top Bar -------- */
+        .topbar {
+            background: #12783d;
+            padding: 18px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 22px;
+            font-weight: 600;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo-area img {
+            height: 55px;
+            margin-right: 12px;
+            vertical-align: middle;
+            border-radius: 8px;
+        }
+
+        .logout-btn {
+            background: #eb4034;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* -------- Container -------- */
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 25px;
+        }
+
+        /* -------- Cards -------- */
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #12783d;
+        }
+
+        .btn-green {
+            background: #12783d;
+            padding: 12px 20px;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        
+          
+        
+
+    
+    </style>
+</head>
+
+<body>
+
+    <!-- -------- Top Navigation -------- -->
+    <div class="topbar">
+        <div class="logo-area">
+            <img src="{{ url_for('static', filename='icons/app-logo.png') }}"
+                 onerror="this.src='/mnt/data/b1aac90c-a6f5-48a3-a5ab-72fd5f8a7492.png'">
+            Welcome, {{ user }}
+        </div>
+
+        <button onclick="location.href='/logout'" class="logout-btn">Logout</button>
+    </div>
+
+    <div class="container">
+
+        <!-- -------- Fertilizer Section -------- -->
+        <div class="card">
+            <h2>Actions</h2>
+            <p>Click below to use the fertilizer recommender.</p>
+
+            <button class="btn-green"
+                    onclick="location.href='/fert_recommender'">
+                <i class="fa-solid fa-leaf"></i> Fert Recommender
+            </button>
+        </div>
+    </div>
+</script>
+
+</body>
+</html>

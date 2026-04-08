@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🌾 Fertilizer Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌱 Fertilizer Recommendation System</h1>
+        <form action="/predict" method="post">
+            <input type="number" name="Temperature" placeholder="Temperature" required>
+            <input type="number" step="any" name="Moisture" placeholder="Moisture" required>
+            <input type="number" name="Rainfall" placeholder="Rainfall" required>
+            <input type="number" step="any" name="PH" placeholder="pH" required>
+            <input type="number" name="Nitrogen" placeholder="Nitrogen" required>
+            <input type="number" name="Phosphorous" placeholder="Phosphorous" required>
+            <input type="number" name="Potassium" placeholder="Potassium" required>
+            <input type="number" step="any" name="Carbon" placeholder="Carbon" required>
+            <input type="text" name="Soil" placeholder="Soil Type (e.g. Peaty Soil)" required>
+            <input type="text" name="Crop" placeholder="Crop Name (e.g. Rice)" required>
+            <button type="submit">Recommend Fertilizer</button>
+        </form>
+    </div>
+
+    <!-- Chatbot -->
+    <div id="chatbot-icon" onclick="toggleChatbot()">💬</div>
+    <div id="chatbot">
+        <div id="chatbox">
+            <p><b>AgriBot 🌱:</b> Hi! Ask me about crops or fertilizers.</p>
+        </div>
+        <input type="text" id="userInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter'){sendMessage();}">
+    </div>
+
+    <script src="{{ url_for('static', filename='chatbot.js') }}"></script>
+</body>
+</html>

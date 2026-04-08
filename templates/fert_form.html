@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>HarvestGuard — Fertilizer Recommender</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand-dark:#135a2a;
+      --brand-mid:#2c8f41;
+      --card-bg: #ffffff;
+    }
+    body { margin:0; font-family:"Poppins",sans-serif; background: linear-gradient(180deg,#f7fff7 0%, #eef9ee 100%); color:#123a1b; }
+
+    /* Topbar */
+    .topbar {
+      background: var(--brand-dark);
+      color: #fff;
+      padding: 12px 22px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 6px 20px rgba(15,60,20,0.08);
+      position:sticky; top:0; z-index:20;
+    }
+    .logo-area { display:flex; align-items:center; gap:12px; }
+    .logo-area img { width:46px; height:46px; border-radius:8px; object-fit:cover; box-shadow:0 8px 20px rgba(0,0,0,0.06); }
+    .brand-name { font-size:20px; font-weight:700; letter-spacing:0.2px; }
+
+    .logout-btn { background:#eb4034; color:white; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; }
+
+    /* Page layout */
+    .container { max-width:1120px; margin:28px auto; padding:0 18px; }
+    .grid { display:grid; grid-template-columns: 1fr 380px; gap:22px; align-items:start; }
+
+    .card {
+      background: var(--card-bg);
+      border-radius:14px;
+      padding:22px;
+      box-shadow:0 14px 40px rgba(20,80,20,0.04);
+      border:1px solid rgba(30,110,30,0.03);
+    }
+
+    .left-hero h1 { margin:0; color:var(--brand-dark); font-size:28px; }
+    .left-hero p { color:#567a5a; margin-top:8px; }
+
+    .form-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; }
+    .form-grid .full { grid-column: 1 / -1; }
+
+    label { display:block; font-weight:600; color:var(--brand-dark); margin-bottom:6px; font-size:14px; }
+    input[type="text"], select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #e6efe6; box-sizing:border-box; font-size:14px; }
+
+    .btn-primary {
+      background: linear-gradient(90deg,var(--brand-mid),var(--brand-dark));
+      color:white; border:none; padding:12px 16px; border-radius:12px; cursor:pointer; font-weight:700; font-size:15px;
+      box-shadow:0 10px 24px rgba(43,111,43,0.12);
+    }
+
+    .small-muted { color:#7b8b78; font-size:13px; }
+
+    .dataset-info { margin-top:12px; font-size:14px; color:#4f6f56; }
+
+    .preview {
+      background:#fbfff8; border-radius:10px; padding:12px; border:1px solid #eef7ee; margin-top:12px;
+      color:#275a2a;
+    }
+
+    @media(max-width:980px){
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="logo-area">
+      <!-- inline SVG logo used in many places; fallback to uploaded image if needed -->
+      <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="border-radius:8px;background:#fff;padding:4px;">
+        <defs>
+          <linearGradient id="gA" x1="0" x2="1">
+            <stop offset="0" stop-color="#64b16a"/>
+            <stop offset="1" stop-color="#1f6b2f"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4c8 0 18 4 18 12v8c0 14-10 24-18 28-8-4-18-14-18-28v-8c0-8 10-12 18-12z" fill="url(#gA)"/>
+        <path d="M20 30c4-6 12-8 18-6-4 6-8 12-18 18 2-6 2-10 0-12z" fill="#fff" opacity="0.95"/>
+      </svg>
+
+      <div>
+        <div class="brand-name">HarvestGuard</div>
+        <div style="font-size:13px;color:#dfeee0">Smart agriculture assistant</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="color:#dff7df; margin-right:6px">Welcome, {{ session.get('user') }}</div>
+      <button class="logout-btn" onclick="location.href='{{ url_for('logout') }}'">Logout</button>
+    </div>
+  </div>
+
+  <!-- PAGE -->
+  <div class="container">
+    <div class="grid">
+
+      <!-- LEFT: Intro + form -->
+      <div class="card left-hero">
+        <h1>Fertilizer Recommender</h1>
+        <p class="small-muted">Fill the environmental and soil values — our trained model will recommend the best fertilizer and short remarks to guide application.</p>
+
+        <hr style="margin:14px 0 18px;border:none;border-top:1px solid #eef7ee" />
+
+        <form method="post" action="{{ url_for('predict') }}">
+          <div class="form-grid">
+            <div>
+              <label>Temperature (°C)</label>
+              <input name="Temperature" placeholder="e.g. 25" required>
+            </div>
+
+            <div>
+              <label>Moisture (0-1)</label>
+              <input name="Moisture" placeholder="e.g. 0.45" required>
+            </div>
+
+            <div>
+              <label>Rainfall (mm)</label>
+              <input name="Rainfall" placeholder="e.g. 120" required>
+            </div>
+
+            <div>
+              <label>Soil pH</label>
+              <input name="PH" placeholder="e.g. 6.5" required>
+            </div>
+
+            <div>
+              <label>Nitrogen (N)</label>
+              <input name="Nitrogen" placeholder="e.g. 40" required>
+            </div>
+
+            <div>
+              <label>Phosphorous (P)</label>
+              <input name="Phosphorous" placeholder="e.g. 30" required>
+            </div>
+
+            <div>
+              <label>Potassium (K)</label>
+              <input name="Potassium" placeholder="e.g. 30" required>
+            </div>
+
+            <div>
+              <label>Organic Carbon (%)</label>
+              <input name="Carbon" placeholder="e.g. 0.5" required>
+            </div>
+
+            <div class="full">
+              <label>Soil Type</label>
+              <select name="Soil" required>
+                <option value="" disabled selected>Select soil</option>
+                {% for s in soil_options %}
+                  <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="full">
+              <label>Crop</label>
+              <select name="Crop" required>
+                <option value="" disabled selected>Select crop</option>
+                {% for c in crop_options %}
+                  <option value="{{ c }}">{{ c }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="full" style="display:flex;gap:12px;align-items:center;margin-top:6px">
+              <button class="btn-primary" type="submit">Get Fertilizer Recommendation</button>
+              <div style="margin-left:auto;color:#7b8b78;font-size:13px">Tip: keep units consistent with training data</div>
+            </div>
+          </div>
+        </form>
+
+        <div class="dataset-info">
+          <strong>Remarks:</strong> If your dataset contains a remarks column, the result page will show helpful guidance. Otherwise default remarks are used.
+        </div>
+
+      </div>
+
+      <!-- RIGHT: info + preview -->
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--brand-dark)">Preview & Dataset Notes</h3>
+        <p class="small-muted">Quick preview of how the model output appears. Remarks are shown on the result page.</p>
+
+        <div class="preview">
+          <div><strong>Recommended:</strong> <span style="color:#1f6b2f" id="preview-fert">Compost</span></div>
+          <div style="margin-top:8px"><strong>Remarks:</strong> <span style="color:#4b6f4b">Organic compost — safe and improves soil structure.</span></div>
+        </div>
+
+        <div style="margin-top:14px">
+          <img src="/mnt/data/e8fcb2d9-32a1-4efa-9a3f-c9647963f22e.jpeg"
+               alt="fert-preview"
+               style="width:100%;border-radius:8px;margin-top:12px;object-fit:cover;border:1px solid #eef7ee"
+               onerror="this.onerror=null;this.src='/mnt/data/b1aac90c-a6f5-48a3-a5ab-72fd5f8a7492.png'">
+          <div class="small-muted" style="margin-top:8px">Image reference from uploaded assets.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
